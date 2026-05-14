@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Felipe — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Tech addiction, algoritmos e IA</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Felipe &nbsp;•&nbsp;
+            <strong>Data:</strong> 13/05/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre tech addiction, algoritmos, IA, privacidade digital e vocabulário para discussão crítica em inglês.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, começamos com uma conversa livre sobre um evento profissional relacionado a
+              <strong>scam prevention</strong> e ferramentas de prevenção a fraude. A partir dessa conversa,
+              revisamos diferenças de vocabulário como <strong>partner</strong> e <strong>partnership</strong>, além do uso de
+              <strong>present perfect</strong> para falar de experiências já realizadas, como em <em>They have already used it</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, retomamos rapidamente o tema <strong>body positivity</strong> e revisamos conectores/relative clauses,
+              principalmente a diferença entre <strong>who</strong>, <strong>where</strong> e <strong>that</strong>. O ponto principal foi perceber que
+              <em>who</em> combina melhor com pessoas, <em>where</em> com lugares e <em>that</em> funciona como uma opção mais geral
+              em muitos contextos.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              A parte central da aula foi sobre <strong>tech addiction</strong>. Assistimos a um vídeo formal sobre vício em tecnologia,
+              social media addiction, internet gaming, compulsive use, doomscrolling e efeitos como falta de foco, ansiedade,
+              problemas de sono e impacto em relações pessoais. Depois, conectamos o tema à rotina real: tempo de tela,
+              notificações do Instagram, controle de uso e dificuldade de manter atenção em vídeos mais longos.
+            </p>
+            <p style="margin:0;">
+              No final, discutimos algoritmos, privacidade e IA. O foco foi entender como a IA pode aprender preferências,
+              criar conteúdo <em>tailored to your preferences</em> e até ser <em>weaponized</em> para prender atenção ou manipular comportamento.
+              Também trabalhamos um segundo vídeo sobre IA, com vocabulário como <strong>bottomless pool</strong>, <strong>at your disposal</strong>,
+              <strong>concern</strong>, <strong>fall in love with AI</strong> e <strong>it's going to get worse</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Tech addiction</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) vício em tecnologia / uso compulsivo de tecnologia</em><br>
+                <small>Tech addiction can affect sleep and focus.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Tailored to your preferences</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) personalizado / moldado de acordo com suas preferências</em><br>
+                <small>AI can create content tailored to your preferences.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Tema principal: tecnologia e vício digital</h3>
+            <ul>
+              <li><strong>tech addiction</strong> – vício em tecnologia</li>
+              <li><strong>technology use</strong> – uso da tecnologia</li>
+              <li><strong>compulsive use</strong> – uso compulsivo</li>
+              <li><strong>social media addiction</strong> – vício em redes sociais</li>
+              <li><strong>internet addiction</strong> – vício em internet</li>
+              <li><strong>gaming addiction</strong> – vício em jogos</li>
+              <li><strong>doomscrolling</strong> – ficar rolando notícias/conteúdos negativos sem parar</li>
+              <li><strong>screen time</strong> – tempo de tela</li>
+              <li><strong>time limit</strong> – limite de tempo</li>
+              <li><strong>notification</strong> – notificação</li>
+              <li><strong>device</strong> – aparelho/dispositivo</li>
+              <li><strong>scroll</strong> – rolar a tela</li>
+            </ul>
+
+            <h3>Algoritmos, IA e privacidade</h3>
+            <ul>
+              <li><strong>algorithm</strong> – algoritmo</li>
+              <li><strong>privacy</strong> – privacidade</li>
+              <li><strong>advertisement</strong> – anúncio / propaganda</li>
+              <li><strong>currency</strong> – moeda; algo de valor em trocas</li>
+              <li><strong>information is currency</strong> – informação é uma moeda / algo muito valioso</li>
+              <li><strong>AI</strong> – inteligência artificial</li>
+              <li><strong>tailored to your preferences</strong> – personalizado de acordo com suas preferências</li>
+              <li><strong>weaponized</strong> – usado como arma</li>
+              <li><strong>concern</strong> – preocupação</li>
+              <li><strong>bottomless pool</strong> – fonte sem fundo / quantidade aparentemente infinita</li>
+              <li><strong>at your disposal</strong> – à sua disposição</li>
+              <li><strong>fall in love with</strong> – apaixonar-se por</li>
+            </ul>
+
+            <h3>Expressões e estruturas revisadas</h3>
+            <ul>
+              <li><strong>Have already used it</strong> – já usaram isso</li>
+              <li><strong>I have this worry</strong> – eu tenho essa preocupação</li>
+              <li><strong>I confess to you</strong> – eu confesso para você</li>
+              <li><strong>I take my son to...</strong> – eu levo meu filho para...</li>
+              <li><strong>I have dinner</strong> – eu janto / eu faço a refeição do jantar</li>
+              <li><strong>Children</strong> – crianças / filhos no plural</li>
+              <li><strong>Child</strong> – criança / filho no singular</li>
+              <li><strong>Minimize</strong> – minimizar</li>
+              <li><strong>Realize</strong> – perceber / se dar conta</li>
+              <li><strong>Shortcut</strong> – atalho</li>
+              <li><strong>Crave</strong> – desejar muito / ter forte vontade de algo</li>
+              <li><strong>Partner</strong> – parceiro(a)</li>
+              <li><strong>Partnership</strong> – parceria</li>
+              <li><strong>Town</strong> – cidade pequena / centro urbano menor</li>
+              <li><strong>City</strong> – cidade maior</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>It was a good event.</li>
+              <li>The subject was scam prevention.</li>
+              <li>We went there to know the tool and how it works.</li>
+              <li>They have already used it.</li>
+              <li>Body positivity is a movement that says you should love your body.</li>
+              <li>I have this worry about me and my children.</li>
+              <li>I confess to you that I always take my phone and scroll.</li>
+              <li>I put a timer on Instagram.</li>
+              <li>I take my son to his class.</li>
+              <li>Everybody is like this today.</li>
+              <li>Algorithms can read your mind.</li>
+              <li>Information is the most valuable currency today.</li>
+              <li>AI is very good at learning what you like.</li>
+              <li>AI can make things that are tailored to your preferences.</li>
+              <li>People are going to fall in love with their AI.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Partner x Partnership</strong><br>
+                ✅ <em>Partner</em> = parceiro(a), pessoa ou empresa parceira.<br>
+                ✅ <em>Partnership</em> = parceria, relação entre parceiros.<br>
+                Ex.: <em>This partner uses the tool.</em> / <em>This partnership is important.</em>
+              </li>
+              <li><strong>“Já usaram” em inglês</strong><br>
+                ✅ <em>They have already used it.</em><br>
+                Evite traduzir literalmente com passado simples quando a ideia for experiência/uso já realizado com conexão ao presente.
+              </li>
+              <li><strong>Who, where e that</strong><br>
+                ✅ <em>who</em> para pessoas: <em>I know a person who is nice.</em><br>
+                ✅ <em>where</em> para lugares: <em>I know a place where we can go.</em><br>
+                ✅ <em>that</em> pode funcionar como opção mais geral: <em>It is a movement that...</em>
+              </li>
+              <li><strong>I have this preoccupation</strong><br>
+                ✅ Mais natural: <em>I have this worry.</em><br>
+                <em>Preoccupation</em> existe, mas nesse contexto <em>worry</em> soa mais simples e natural.
+              </li>
+              <li><strong>Confess</strong><br>
+                ✅ <em>I confess to you that...</em><br>
+                ❌ <em>I confess you that...</em>
+              </li>
+              <li><strong>Scroll</strong><br>
+                ✅ <em>I take my phone and scroll.</em><br>
+                <em>Scroll down</em> existe, mas para falar do hábito geral de ficar rolando a tela, <em>scroll</em> sozinho já funciona bem.
+              </li>
+              <li><strong>Take dinner</strong><br>
+                ✅ <em>I have dinner.</em><br>
+                ❌ <em>I take dinner.</em><br>
+                Use <em>take</em> em expressões como <em>take a shower</em>, mas não para jantar.
+              </li>
+              <li><strong>Child x Children</strong><br>
+                ✅ <em>child</em> = uma criança / um filho.<br>
+                ✅ <em>children</em> = crianças / filhos no plural.<br>
+                Ex.: <em>I take my child to class.</em> / <em>I worry about my children.</em>
+              </li>
+              <li><strong>Tuesday x Thursday</strong><br>
+                ✅ <em>Tuesday</em> = terça-feira.<br>
+                ✅ <em>Thursday</em> = quinta-feira.<br>
+                Atenção à pronúncia e à associação com os dias da semana.
+              </li>
+              <li><strong>Pronúncia: minimize</strong><br>
+                ✅ <em>minimize</em> /ˈmɪnɪmaɪz/ — cuidado para não transformar a palavra em algo como “minimizer”.
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/GPxY9CiNusI"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">46%</span></td>
+                <td class="talk-time">~28 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Felipe</span></td>
+                <td><span class="talk-percent">54%</span></td>
+                <td class="talk-time">~32 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa:</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler este pós-aula de <strong>2 a 3 vezes na semana</strong>.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
